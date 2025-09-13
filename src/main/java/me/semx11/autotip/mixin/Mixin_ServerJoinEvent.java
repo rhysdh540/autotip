@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin({NetHandlerPlayClient.class})
 public class Mixin_ServerJoinEvent {
    @Shadow
-   private Minecraft field_147299_f;
+   private Minecraft gameController;
 
    @Inject(
       method = {"handleJoinGame"},
       at = {@At("RETURN")}
    )
    private void onJoinGame(S01PacketJoinGame packetIn, CallbackInfo ci) {
-      ServerData serverData = this.field_147299_f.func_147104_D();
+      ServerData serverData = this.gameController.getCurrentServerData();
       if (serverData != null) {
          Autotip.getAutotip().getEventClientConnection().playerLoggedIn(serverData);
       }

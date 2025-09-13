@@ -80,7 +80,7 @@ tasks.named<xyz.wagyourtail.unimined.api.minecraft.task.RemapJarTask>("remapJar"
             "ModSide" to "CLIENT",
             "ForceLoadAsMod" to true,
             "TweakOrder" to "0",
-            "MixinConfigs" to "bwc.mixins.json",
+            "MixinConfigs" to "mixins.autotip.json",
             "TweakClass" to "cc.polyfrost.oneconfig.loader.stage0.LaunchWrapperTweaker"
         )
 

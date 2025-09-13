@@ -1,6 +1,6 @@
 package me.semx11.autotip.event.impl;
 
-import gg.essential.api.EssentialAPI;
+import cc.polyfrost.oneconfig.utils.hypixel.HypixelUtils;
 import me.semx11.autotip.Autotip;
 import me.semx11.autotip.core.SessionManager;
 import me.semx11.autotip.core.TaskManager;
@@ -29,10 +29,10 @@ public class EventClientConnection implements Event {
       SessionManager manager = this.autotip.getSessionManager();
       this.autotip.getMessageUtil().clearQueues();
       this.autotip.setupConfigForNewUser();
-      this.serverIp = serverData.field_78845_b.toLowerCase();
+      this.serverIp = serverData.serverIP.toLowerCase();
       this.lastLogin = System.currentTimeMillis();
       taskManager.schedule(() -> {
-         if (EssentialAPI.getMinecraftUtil().isHypixel()) {
+         if (HypixelUtils.INSTANCE.isHypixel()) {
             manager.setOnHypixel(true);
             if (this.autotip.getConfig().isEnabled()) {
                taskManager.executeTask(TaskManager.TaskType.LOGIN, manager::login);

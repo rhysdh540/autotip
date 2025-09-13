@@ -94,7 +94,7 @@ public class StatsDaily extends Stats {
 
             for (GlobalSettings.GameGroup group : this.autotip.getGlobalSettings() != null
                ? this.autotip.getGlobalSettings().getGameGroups()
-               : Collections.emptyList()) {
+               : Collections.<GlobalSettings.GameGroup>emptyList()) {
                if (this.gameStatistics.containsKey(group.getName())) {
                   Coins coins = this.gameStatistics.get(group.getName());
 
@@ -106,7 +106,7 @@ public class StatsDaily extends Stats {
 
             for (GlobalSettings.GameAlias alias : this.autotip.getGlobalSettings() != null
                ? this.autotip.getGlobalSettings().getGameAliases()
-               : Collections.emptyList()) {
+               : Collections.<GlobalSettings.GameAlias>emptyList()) {
                for (String aliasAlias : alias.getAliases()) {
                   if (this.gameStatistics.containsKey(aliasAlias)) {
                      Coins coins = this.gameStatistics.get(aliasAlias);

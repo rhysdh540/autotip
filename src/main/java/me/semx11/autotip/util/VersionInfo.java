@@ -1,6 +1,7 @@
 package me.semx11.autotip.util;
 
-import gg.essential.universal.ChatColor;
+import cc.polyfrost.oneconfig.libs.universal.ChatColor;
+
 import java.util.Arrays;
 import java.util.List;
 

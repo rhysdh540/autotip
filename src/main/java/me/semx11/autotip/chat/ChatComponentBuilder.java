@@ -1,8 +1,9 @@
 package me.semx11.autotip.chat;
 
-import gg.essential.api.EssentialAPI;
-import gg.essential.universal.wrappers.message.UTextComponent;
+import cc.polyfrost.oneconfig.libs.universal.wrappers.message.UTextComponent;
 import me.semx11.autotip.util.StringUtil;
+
+import net.minecraft.client.Minecraft;
 import net.minecraft.event.ClickEvent.Action;
 
 public class ChatComponentBuilder {
@@ -43,6 +44,6 @@ public class ChatComponentBuilder {
          textComponent.setHover(net.minecraft.event.HoverEvent.Action.SHOW_TEXT, new UTextComponent(StringUtil.format(this.hoverText)));
       }
 
-      EssentialAPI.getMinecraftUtil().sendMessage(textComponent);
+      Minecraft.getMinecraft().thePlayer.addChatMessage(textComponent);
    }
 }

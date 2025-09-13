@@ -1,9 +1,8 @@
 package me.semx11.autotip.chat;
 
 import com.google.common.collect.Queues;
-import gg.essential.api.EssentialAPI;
-import gg.essential.universal.UChat;
-import gg.essential.universal.wrappers.message.UTextComponent;
+import cc.polyfrost.oneconfig.libs.universal.UChat;
+import cc.polyfrost.oneconfig.libs.universal.wrappers.message.UTextComponent;
 import java.util.Queue;
 import me.semx11.autotip.Autotip;
 import me.semx11.autotip.util.StringUtil;
@@ -45,8 +44,8 @@ public class MessageUtil {
    }
 
    public void send(String msg, String url, String hoverText, Object... params) {
-      EssentialAPI.getMinecraftUtil()
-         .sendMessage(
+      Minecraft.getMinecraft().thePlayer
+         .addChatMessage(
             new UTextComponent(StringUtil.params("&6A&eT &8> &7" + msg, params))
                .setClick(Action.OPEN_URL, url)
                .setHover(net.minecraft.event.HoverEvent.Action.SHOW_TEXT, StringUtil.format(hoverText))
@@ -97,6 +96,6 @@ public class MessageUtil {
 
    private boolean isPlayerLoaded() {
       Minecraft minecraft = this.autotip.getMinecraft();
-      return minecraft != null && minecraft.field_71439_g != null;
+      return minecraft != null && minecraft.thePlayer != null;
    }
 }

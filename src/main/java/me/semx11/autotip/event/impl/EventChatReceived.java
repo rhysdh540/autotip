@@ -1,7 +1,7 @@
 package me.semx11.autotip.event.impl;
 
-import gg.essential.universal.ChatColor;
-import gg.essential.universal.wrappers.message.UTextComponent;
+import cc.polyfrost.oneconfig.libs.universal.ChatColor;
+import cc.polyfrost.oneconfig.libs.universal.wrappers.message.UTextComponent;
 import me.semx11.autotip.Autotip;
 import me.semx11.autotip.chat.MessageOption;
 import me.semx11.autotip.config.Config;
@@ -72,6 +72,6 @@ public class EventChatReceived implements Event {
    }
 
    private static String getUnformattedText(IChatComponent component) {
-      return ChatColor.Companion.stripControlCodes(component.func_150261_e());
+      return ChatColor.Companion.stripControlCodes(component.getUnformattedTextForChat());
    }
 }

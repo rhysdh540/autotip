@@ -1,6 +1,6 @@
 package me.semx11.autotip.mixin;
 
-import gg.essential.universal.wrappers.message.UTextComponent;
+import cc.polyfrost.oneconfig.libs.universal.wrappers.message.UTextComponent;
 import me.semx11.autotip.Autotip;
 import net.minecraft.client.gui.GuiNewChat;
 import net.minecraft.util.IChatComponent;

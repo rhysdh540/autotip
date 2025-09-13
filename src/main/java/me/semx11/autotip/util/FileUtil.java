@@ -26,8 +26,8 @@ public class FileUtil {
    }
 
    private Path tryGetMigratedFolder(Autotip autotip) {
-      File oldFolder = new File(autotip.getMinecraft().field_71412_D, "mods/autotip");
-      File newFolder = new File(autotip.getMinecraft().field_71412_D, "config/autotip");
+      File oldFolder = new File(autotip.getMinecraft().mcDataDir, "mods/autotip");
+      File newFolder = new File(autotip.getMinecraft().mcDataDir, "config/autotip");
       if (!oldFolder.exists()) {
          return new File(newFolder, autotip.getGameProfile().getId().toString()).toPath();
       } else {
@@ -43,7 +43,7 @@ public class FileUtil {
    }
 
    public void updateCurrentUser(UUID uuid) {
-      Path basePath = Paths.get(Autotip.getAutotip().getMinecraft().field_71412_D.toURI()).resolve(Paths.get("config", "autotip"));
+      Path basePath = Paths.get(Autotip.getAutotip().getMinecraft().mcDataDir.toURI()).resolve(Paths.get("config", "autotip"));
       this.userDir = basePath.resolve(uuid.toString());
       this.statsDir = this.getPath("stats");
 

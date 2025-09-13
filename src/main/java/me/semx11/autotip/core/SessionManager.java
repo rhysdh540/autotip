@@ -94,11 +94,11 @@ public class SessionManager {
    }
 
    public void login() {
-      Session session = this.autotip.getMinecraft().func_110432_I();
-      GameProfile profile = session.func_148256_e();
+      Session session = this.autotip.getMinecraft().getSession();
+      GameProfile profile = session.getProfile();
       String uuid = profile.getId().toString().replace("-", "");
       String serverHash = HashUtil.hash(uuid + HashUtil.getNextSalt());
-      int statusCode = this.authenticate(session.func_148254_d(), uuid, serverHash);
+      int statusCode = this.authenticate(session.getToken(), uuid, serverHash);
       if (statusCode / 100 != 2) {
          this.messageUtil.send("&cError {} during authentication: Session servers down?", statusCode);
       } else {

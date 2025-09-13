@@ -1,7 +1,7 @@
 package me.semx11.autotip.api.request.impl;
 
+import cc.polyfrost.oneconfig.libs.universal.UMinecraft;
 import com.mojang.authlib.GameProfile;
-import gg.essential.universal.UMinecraft;
 import java.util.Optional;
 import me.semx11.autotip.Autotip;
 import me.semx11.autotip.api.GetBuilder;
@@ -35,7 +35,7 @@ public class LoginRequest implements Request<LoginReply> {
          .addParameter("uuid", this.profile.getId().toString().replace("-", ""))
          .addParameter("tips", this.tips)
          .addParameter("v", this.autotip.getVersion())
-         .addParameter("mc", UMinecraft.getMinecraft().func_175600_c())
+         .addParameter("mc", UMinecraft.getMinecraft().getVersion())
          .addParameter("os", System.getProperty("os.name"))
          .addParameter("hash", this.hash)
          .build();

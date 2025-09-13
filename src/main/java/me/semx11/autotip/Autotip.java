@@ -1,12 +1,11 @@
 package me.semx11.autotip;
 
+import cc.polyfrost.oneconfig.libs.universal.wrappers.UPlayer;
+import cc.polyfrost.oneconfig.utils.commands.CommandManager;
 import com.google.gson.ExclusionStrategy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.authlib.GameProfile;
-import gg.essential.api.EssentialAPI;
-import gg.essential.api.commands.Command;
-import gg.essential.universal.wrappers.UPlayer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -47,7 +46,6 @@ public class Autotip {
    public static final String VERSION = "3.1";
    public static final String ACCEPTED_VERSIONS = "*";
    private final List<Event> events = new ArrayList<>();
-   private final List<Command> commands = new ArrayList<>();
    private boolean initialized = false;
    private Minecraft minecraft;
    private Version version;
@@ -83,7 +81,7 @@ public class Autotip {
    }
 
    public GameProfile getGameProfile() {
-      return this.minecraft.func_110432_I().func_148256_e();
+      return this.minecraft.getSession().getProfile();
    }
 
    public Version getVersion() {
@@ -141,7 +139,7 @@ public class Autotip {
 
    public void init() {
       RequestHandler.setAutotip(this);
-      this.minecraft = Minecraft.func_71410_x();
+      this.minecraft = Minecraft.getMinecraft();
       this.version = new Version("3.1");
       this.messageUtil = new MessageUtil(this);
       this.registerEvents(
@@ -180,7 +178,7 @@ public class Autotip {
          this.sessionManager = new SessionManager(this);
          this.statsManager = new StatsManager(this);
          this.migrationManager = new MigrationManager(this);
-         this.registerCommands(new CommandAutotip(this));
+		 CommandManager.register(new CommandAutotip(this));
          this.reloadGlobalSettings();
          this.reloadLocale();
          this.fileUtil.createDirectories();
@@ -218,18 +216,7 @@ public class Autotip {
       return (T)this.events.stream().filter(event -> event.getClass().equals(clazz)).findFirst().orElse(null);
    }
 
-   public <T extends Command> T getCommand(Class<T> clazz) {
-      return (T)this.commands.stream().filter(command -> command.getClass().equals(clazz)).findFirst().orElse(null);
-   }
-
    private void registerEvents(Event... events) {
       Collections.addAll(this.events, events);
-   }
-
-   private void registerCommands(Command... commands) {
-      for (Command command : commands) {
-         EssentialAPI.getCommandRegistry().registerCommand(command);
-         this.commands.add(command);
-      }
    }
 }

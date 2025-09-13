@@ -123,7 +123,7 @@ public abstract class Stats {
 
       for (GlobalSettings.GameGroup group : this.autotip.getGlobalSettings() != null
          ? this.autotip.getGlobalSettings().getGameGroups()
-         : Collections.emptyList()) {
+         : Collections.<GlobalSettings.GameGroup>emptyList()) {
          if (game.equals(group.getName())) {
             for (String groupGame : group.getGames()) {
                this.addCoins(groupGame, coins);
@@ -135,7 +135,7 @@ public abstract class Stats {
 
       for (GlobalSettings.GameAlias alias : this.autotip.getGlobalSettings() != null
          ? this.autotip.getGlobalSettings().getGameAliases()
-         : Collections.emptyList()) {
+         : Collections.<GlobalSettings.GameAlias>emptyList()) {
          for (String aliasAlias : alias.getAliases()) {
             if (game.equals(aliasAlias)) {
                for (String aliasGame : alias.getGames()) {
