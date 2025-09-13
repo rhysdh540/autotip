@@ -1,0 +1,13 @@
+{
+  "compatibilityLevel": "JAVA_8",
+  "package": "me.semx11.autotip.mixin",
+  "refmap": "mixins.autotip.refmap.json",
+  "verbose": true,
+  "client": [
+    "Mixin_ClientTickEvent",
+    "Mixin_Init",
+    "Mixin_ServerJoinEvent",
+    "MixinChatReceivedEvent",
+    "MixinMinecraft"
+  ]
+}

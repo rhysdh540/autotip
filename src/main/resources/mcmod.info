@@ -1,0 +1,21 @@
+[
+  {
+    "modid": "autotip",
+    "name": "Autotip",
+    "description": "Autotipper for mc.hypixel.net. Type /autotip in-game to get started.",
+    "version": "3.2",
+    "mcversion": "*",
+    "url": "https://autotip.pro",
+    "updateUrl": "",
+    "authorList": [
+      "Sk1er (April 2016 - Present)",
+      "Semx11 (August 2016 - June 2022)",
+      "2Pi (April - August 2016)",
+      "rdh (September 2025)"
+    ],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
